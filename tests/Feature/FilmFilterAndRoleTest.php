@@ -82,4 +82,45 @@ class FilmFilterAndRoleTest extends TestCase
             strpos($content, 'filter-inline-card')
         );
     }
+
+    public function test_simplified_sparql_statistik_and_person_filmografi_work(): void
+    {
+        $statRes = $this->get('/statistik');
+        $statRes->assertStatus(200);
+        $this->assertNotEmpty($statRes->viewData('stats'));
+
+        $personRes = $this->get('/person/glenn-close');
+        $personRes->assertStatus(200);
+        $personRes->assertSee('Glenn Close');
+        $this->assertNotEmpty($personRes->viewData('filmografi'));
+
+        // Pastikan pencarian semantik lewat nama sutradara juga berjalan via FILTER EXISTS property path
+        $dirSearch = $this->get('/search?q=spielberg');
+        $dirSearch->assertStatus(200);
+        $this->assertNotEmpty($dirSearch->viewData('films'));
+    }
+
+    public function test_genre_search_total_matches_statistik_and_renders_pagination(): void
+    {
+        $statRes = $this->get('/statistik');
+        $statRes->assertStatus(200);
+        $familyStat = collect($statRes->viewData('stats'))->firstWhere('genre', 'Family');
+        $this->assertNotNull($familyStat);
+
+        $searchPage1 = $this->get('/search?genre=Family');
+        $searchPage1->assertStatus(200);
+        $films1 = $searchPage1->viewData('films');
+
+        $this->assertSame($familyStat['jumlah'], $films1->total());
+        $this->assertCount(50, $films1);
+        $searchPage1->assertSee('pilem-pagination');
+        $searchPage1->assertSee('page=2');
+
+        $searchPage2 = $this->get('/?genre=Family&page=2');
+        $searchPage2->assertStatus(200);
+        $films2 = $searchPage2->viewData('films');
+        $this->assertSame($familyStat['jumlah'], $films2->total());
+        $this->assertCount(50, $films2);
+        $this->assertNotSame($films1[0]['id'], $films2[0]['id']);
+    }
 }

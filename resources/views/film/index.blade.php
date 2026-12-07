@@ -33,7 +33,7 @@
 {{-- ======================= HERO SEARCH ======================= --}}
 <div class="search-hero">
     <div class="text-uppercase small fw-bold mb-1 text-sand" style="letter-spacing:.05em;">CineGraph Database</div>
-    <h1 class="fw-bold mb-1">Cari Film</h1>
+    <h1 class="fw-bold mb-1">{{ __('Cari Film') }}</h1>
     <p class="text-white-50 small mb-4">Pencarian via SPARQL query langsung ke dataset RDF — genre, tahun, dan negara sebagai resource graph.</p>
 
     <form method="GET" action="{{ route('film.search') }}" id="search-form">
@@ -120,6 +120,13 @@
     <div class="alert alert-danger">{{ $errors->first('sparql') }}</div>
 @endif
 
+@if (!empty($didYouMean))
+    <div class="mb-3 px-3 py-2 rounded-3 small d-inline-flex align-items-center gap-2"
+         style="background: rgba(247, 185, 40, .1); border: 1px solid rgba(247, 185, 40, .35); color: var(--gold-soft);">
+        <span>Menampilkan hasil untuk <strong class="text-white">&ldquo;{{ $didYouMean }}&rdquo;</strong> (koreksi otomatis dari <em>&ldquo;{{ $keyword }}&rdquo;</em>)</span>
+    </div>
+@endif
+
 {{-- ======================= BELUM SEARCH ======================= --}}
 @if ($belumMencari ?? false)
     <div class="text-center py-5">
@@ -129,7 +136,7 @@
     </div>
 
 {{-- ======================= TIDAK DITEMUKAN ======================= --}}
-@elseif (empty($films))
+@elseif (count($films) === 0)
     <div class="text-center py-5">
         <div style="font-size: 4rem; opacity: .3;"></div>
         <p class="text-white-50 mb-1">Film tidak ditemukan.</p>
@@ -141,9 +148,10 @@
 @else
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <span class="result-count">
-            <strong class="text-white">{{ count($films) }}</strong> film ditemukan
+            <strong class="text-white">{{ $films instanceof \Illuminate\Pagination\LengthAwarePaginator ? $films->total() : count($films) }}</strong> {{ __('film ditemukan') }}
             @if ($keyword) — "<em>{{ $keyword }}</em>" @endif
             @if (!empty($huruf)) · awalan: <em>{{ $huruf }}</em> @endif
+            @if (!empty($studio)) · studio: <em>{{ $studio }}</em> @endif
             @if ($genre) · genre: <em>{{ $genre }}</em> @endif
             @if ($tahun) · tahun: <em>{{ $tahun }}</em> @endif
             @if (!empty($rated)) · rating usia: <em>{{ $rated }}</em> @endif
@@ -212,7 +220,7 @@
         @foreach ($films as $i => $film)
             <a href="{{ route('film.detail', $film['id']) }}" class="film-card-list">
                 <div class="text-white-50 fw-bold" style="width:28px; font-size:.8rem; flex-shrink:0;">
-                    {{ sprintf('%02d', $i + 1) }}
+                    {{ sprintf('%02d', ($films instanceof \Illuminate\Pagination\LengthAwarePaginator ? ($films->firstItem() - 1) : 0) + $i + 1) }}
                 </div>
                 @if (pilemPoster($film['id'], $film['poster']))
                     <img src="{{ pilemPoster($film['id'], $film['poster']) }}" alt="{{ $film['nama'] }}">
@@ -236,6 +244,8 @@
             </a>
         @endforeach
     </div>
+
+    @include('partials.pagination', ['paginator' => $films])
 @endif
 
 @endsection

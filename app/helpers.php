@@ -108,11 +108,15 @@ if (! function_exists('pilemFilmIndex')) {
 
 if (! function_exists('pilemPoster')) {
     /**
-     * URL poster untuk satu film: pakai nilai dari controller kalau ada,
-     * kalau kosong ambil dari film.ttl.
+     * URL poster untuk satu film: prioritaskan file lokal di public/images/posters/{id}.jpg
+     * agar tampil instan tanpa tergantung TMDB/ISP, lalu fallback ke URL dari controller / film.ttl.
      */
     function pilemPoster(?string $filmId, ?string $existing = null): ?string
     {
+        if ($filmId && is_file(public_path("images/posters/{$filmId}.jpg"))) {
+            return asset("images/posters/{$filmId}.jpg");
+        }
+
         if ($existing) {
             return $existing;
         }

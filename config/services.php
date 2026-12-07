@@ -54,7 +54,7 @@ return [
         'key' => env('YOUTUBE_API_KEY', env('YOUTUBE_MUSIC_API_KEY')),
     ],
     'fuseki' => [
-        'endpoint' => env('FUSEKI_ENDPOINT', 'http://localhost:3030/film/sparql'),
+        'endpoint' => env('FUSEKI_ENDPOINT', 'http://127.0.0.1:3030/film/sparql'),
         'base_uri' => env('FUSEKI_MOVIE_BASE_URI', 'http://pilem.org/cinegraph/resource/movie/'),
         'person_base_uri' => env('FUSEKI_PERSON_BASE_URI', 'http://pilem.org/cinegraph/resource/person/'),
         'genre_base_uri' => env('FUSEKI_GENRE_BASE_URI', 'http://pilem.org/cinegraph/resource/genre/'),

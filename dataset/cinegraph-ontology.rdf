@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#wikidataId">
+    <rdfs:label xml:lang="en">Wikidata ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Wikidata QID yang digunakan sebagai jembatan untuk mencari resource yang bersesuaian di DBpedia.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#rated">
+    <rdfs:label xml:lang="en">Content Rating</rdfs:label>
+    <rdfs:comment xml:lang="en">Sertifikasi atau klasifikasi usia film jika tersedia, misalnya PG-13.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#tmdbId">
+    <rdfs:label xml:lang="en">TMDB ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier film pada The Movie Database (TMDB).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://pilem.org/cinegraph/ontology#performanceRole">
+    <rdfs:label xml:lang="en">Performance Role</rdfs:label>
+    <rdfs:comment xml:lang="en">Menghubungkan film ke peran performa pemeran/aktor (schema:PerformanceRole) untuk mencatat karakter yang diperankan.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="https://schema.org/PerformanceRole"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://pilem.org/cinegraph/ontology#Genre">
+    <rdfs:label xml:lang="en">Genre</rdfs:label>
+    <rdfs:comment xml:lang="en">Genre film sebagai resource tersendiri. Film dihubungkan ke genre melalui schema:genre.</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#imdbId">
+    <rdfs:label xml:lang="en">IMDb ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier film pada IMDb, misalnya tt0468569; juga dapat digunakan sebagai bagian identifier resource film.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#tmdbRating">
+    <rdfs:label xml:lang="en">TMDB Rating</rdfs:label>
+    <rdfs:comment xml:lang="en">Nilai rating film dari TMDB. Properti ini dibedakan dari rating IMDb agar sumber rating tidak tertukar.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#boxOfficeUSD">
+    <rdfs:label xml:lang="en">Box Office (USD)</rdfs:label>
+    <rdfs:comment xml:lang="en">Pendapatan box office dalam dolar Amerika Serikat. Triple tidak dibuat jika data pendapatan tidak tersedia.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://pilem.org/cinegraph/ontology#runtimeMinutes">
+    <rdfs:label xml:lang="en">Runtime (minutes)</rdfs:label>
+    <rdfs:comment xml:lang="en">Durasi film dalam satuan menit; melengkapi schema:duration yang menggunakan format durasi ISO 8601.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://schema.org/Movie"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="http://pilem.org/cinegraph/ontology#">
+    <rdfs:label xml:lang="en">CineGraph Film Ontology</rdfs:label>
+    <rdfs:comment xml:lang="en">Ontology CineGraph untuk mendeskripsikan film menggunakan schema.org dan properti tambahan untuk metadata dari TMDB.</rdfs:comment>
+    <owl:versionInfo>3.0</owl:versionInfo>
+  </owl:Ontology>
+</rdf:RDF>
