@@ -157,6 +157,43 @@
             border-color: var(--gold);
             box-shadow: 0 2px 8px rgba(247, 185, 40, .3);
         }
+        .pilem-page-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 .75rem;
+            border-radius: 10px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            text-decoration: none;
+            transition: all .15s;
+        }
+        .pilem-page-btn:hover:not(.disabled):not(.active) {
+            color: var(--text);
+            border-color: var(--cyan);
+            background: rgba(39, 196, 232, .14);
+        }
+        .pilem-page-btn.active {
+            background: linear-gradient(180deg, #ffc93d, #f2a900);
+            color: #1a1200;
+            border-color: var(--gold);
+            box-shadow: 0 2px 10px rgba(247, 185, 40, .3);
+            font-weight: 700;
+        }
+        .pilem-page-btn.disabled {
+            opacity: .38;
+            pointer-events: none;
+        }
+        .pilem-page-ellipsis {
+            color: var(--text-dim);
+            padding: 0 .3rem;
+            font-size: .85rem;
+        }
         .nav-group {
             display: flex; gap: .25rem; padding: .3rem;
             border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03);
@@ -326,13 +363,13 @@
 <nav class="navbar-pilem py-3">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
         <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn-filter-nav {{ request()->anyFilled(['huruf','genre','tahun','rated','sort','rating','urutan_tahun','from_filter']) ? 'active' : '' }}" id="btn-toggle-filter" aria-label="Buka Filter Film" title="Filter & Urutkan Film">
+            <button type="button" class="btn-filter-nav {{ request()->anyFilled(['huruf','studio','genre','tahun','rated','sort','rating','urutan_tahun','from_filter']) ? 'active' : '' }}" id="btn-toggle-filter" aria-label="Buka Filter Film" title="Filter & Urutkan Film">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                     <line x1="4" y1="7" x2="20" y2="7"></line>
                     <line x1="4" y1="12" x2="20" y2="12"></line>
                     <line x1="4" y1="17" x2="20" y2="17"></line>
                 </svg>
-                @if (request()->anyFilled(['huruf','genre','tahun','rated','sort','rating','urutan_tahun','from_filter']))
+                @if (request()->anyFilled(['huruf','studio','genre','tahun','rated','sort','rating','urutan_tahun','from_filter']))
                     <span class="filter-indicator" title="Filter aktif"></span>
                 @endif
             </button>
@@ -340,9 +377,9 @@
         </div>
 
         <div class="nav-group">
-            <a href="{{ route('home') }}" class="nav-pill {{ request()->routeIs('home') && !request()->anyFilled(['q','genre','tahun','negara','rated','huruf','sort','rating','urutan_tahun']) ? 'active' : '' }}">Now Playing</a>
-            <a href="{{ route('film.statistik') }}" class="nav-pill {{ request()->routeIs('film.statistik') ? 'active' : '' }}">Statistik</a>
-            <a href="{{ route('home') }}#ask-pilmy" class="nav-pill accent">Ask Pilmy</a>
+            <a href="{{ route('home') }}" class="nav-pill {{ request()->routeIs('home') && !request()->anyFilled(['q','studio','genre','tahun','negara','rated','huruf','sort','rating','urutan_tahun']) ? 'active' : '' }}">{{ __('Now Playing') }}</a>
+            <a href="{{ route('film.statistik') }}" class="nav-pill {{ request()->routeIs('film.statistik') ? 'active' : '' }}">{{ __('Statistik') }}</a>
+            <a href="{{ route('home') }}#ask-pilmy" class="nav-pill accent">{{ __('Ask Pilmy') }}</a>
         </div>
 
         <form action="{{ route('home') }}" method="GET" class="nav-search" role="search">
@@ -374,10 +411,10 @@
             <div>
                 <div class="fw-bold small mb-2">Navigasi</div>
                 <div class="d-flex flex-column gap-1 small">
-                    <a href="{{ route('home') }}">Now Playing</a>
-                    <a href="{{ route('film.search') }}">Cari Film</a>
-                    <a href="{{ route('home') }}#ask-pilmy">Ask Pilmy</a>
-                    <a href="{{ route('film.statistik') }}">Statistik</a>
+                    <a href="{{ route('home') }}">{{ __('Now Playing') }}</a>
+                    <a href="{{ route('film.search') }}">{{ __('Cari Film') }}</a>
+                    <a href="{{ route('home') }}#ask-pilmy">{{ __('Ask Pilmy') }}</a>
+                    <a href="{{ route('film.statistik') }}">{{ __('Statistik') }}</a>
                 </div>
             </div>
             <div>
@@ -385,13 +422,13 @@
                 <div class="d-flex flex-column gap-1 small text-dim">
                     <span>CineGraph (film.ttl + ontology)</span>
                     <span>TMDB, DBpedia, Wikidata</span>
-                    <span>iTunes, JustWatch via TMDB</span>
+                    <span>Spotify, JustWatch via TMDB</span>
                 </div>
             </div>
         </div>
     </div>
     <div class="container text-mute small mt-4 pt-3" style="border-top:1px solid var(--line); color: var(--text-mute);">
-        &copy; {{ date('Y') }} pilem. Tugas Besar Web Semantik &mdash; bukan produk komersial.
+        &copy; {{ date('Y') }} pilem. {{ __('Tugas Besar Web Semantik — bukan produk komersial.') }}
     </div>
 </footer>
 

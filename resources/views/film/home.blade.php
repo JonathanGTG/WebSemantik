@@ -30,6 +30,8 @@
     .spot-media img { width: 100%; height: 100%; object-fit: cover; }
     .spot-media.is-poster img { object-fit: cover; object-position: center 22%; }
     .spot-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,11,24,.15), rgba(6,11,24,.62)); }
+    .spot-media.is-playing::after { display: none; }
+    .spot-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
     .play-btn { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(39,196,232,.9); border: 3px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; color: #04121a; transition: transform .15s; }
     .spot-media:hover .play-btn { transform: translate(-50%,-50%) scale(1.08); }
     .spot-tag { position: absolute; z-index: 2; top: .8rem; left: .8rem; background: var(--red); color: #fff; font-size: .64rem; font-weight: 800; letter-spacing: .05em; padding: .3rem .6rem; border-radius: 7px; }
@@ -39,9 +41,9 @@
 
     /* ---------- Now Playing ---------- */
     .seg { display: inline-flex; gap: .2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
-    .seg button { background: transparent; border: 1px solid transparent; color: var(--text-dim); font-weight: 600; font-size: .8rem; padding: .45rem 1rem; border-radius: 10px; cursor: pointer; transition: .15s; font-family: inherit; }
-    .seg button:hover { color: var(--text); }
-    .seg button.active { background: linear-gradient(180deg, #ffc93d, #f2a900); color: #1a1200; font-weight: 700; }
+    .seg button, .seg a { background: transparent; border: 1px solid transparent; color: var(--text-dim); font-weight: 600; font-size: .8rem; padding: .45rem 1rem; border-radius: 10px; cursor: pointer; transition: .15s; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; }
+    .seg button:hover, .seg a:hover { color: var(--text); }
+    .seg button.active, .seg a.active { background: linear-gradient(180deg, #ffc93d, #f2a900); color: #1a1200; font-weight: 700; }
     .np-card { padding: .85rem; display: flex; flex-direction: column; }
     .np-card .poster-wrap { position: relative; border-radius: 14px; overflow: hidden; }
     .np-card .poster-wrap img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: var(--surface); }
@@ -85,120 +87,6 @@
     .pill img { width: 16px; height: 16px; border-radius: 4px; }
     .pill:hover { border-color: var(--cyan); color: var(--text); }
 
-    /* ---------- Mini player ---------- */
-    .mini-player { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(1180px, calc(100% - 28px)); z-index: 1040; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) auto; align-items: center; gap: 1rem; padding: .7rem 1rem; border-radius: 20px; background: rgba(11,19,38,.92); backdrop-filter: blur(16px); border: 1px solid var(--line-strong); box-shadow: 0 20px 60px rgba(0,0,0,.55); }
-    .mp-art { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; background: var(--surface); }
-    .mp-title { font-weight: 700; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mp-sub { font-size: .7rem; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mp-ctrl { display: flex; align-items: center; justify-content: center; gap: .9rem; }
-    .mp-ctrl button { background: none; border: none; color: var(--text-dim); display: flex; padding: .25rem; cursor: pointer; }
-    .mp-ctrl button:hover { color: var(--text); }
-    .mp-ctrl .mp-play { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, #ffc93d, #f2a900); color: #1a1200; align-items: center; justify-content: center; }
-    .mp-ctrl .mp-play:hover { color: #1a1200; filter: brightness(1.08); }
-    .mp-bar { display: flex; align-items: center; gap: .6rem; font-size: .66rem; color: var(--text-mute); font-variant-numeric: tabular-nums; margin-top: .15rem; }
-    .mp-track { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; cursor: pointer; }
-    .mp-fill { height: 100%; width: 0; background: var(--gold); }
-    .btn-ytmusic { background: #ff0000; color: #ffffff; font-weight: 700; border: none; border-radius: 999px; font-size: .78rem; padding: .5rem 1rem; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: filter .15s, transform .15s; }
-    .btn-ytmusic:hover { filter: brightness(1.15); color: #ffffff; transform: scale(1.02); }
-    .mp-video-dock {
-        position: fixed;
-        right: 24px;
-        bottom: 86px;
-        width: 320px;
-        background: rgba(11, 19, 38, 0.96);
-        border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 16px 40px rgba(0,0,0,0.65);
-        backdrop-filter: blur(16px);
-        z-index: 1050;
-        transition: opacity .2s ease, transform .2s ease, visibility .2s;
-    }
-    .mp-video-dock.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(14px) scale(0.95);
-        pointer-events: none;
-    }
-    .mp-video-dock .mp-video-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: .5rem .85rem;
-        background: rgba(255,255,255,0.04);
-        border-bottom: 1px solid var(--line);
-        font-size: .75rem;
-        font-weight: 700;
-        color: var(--text);
-    }
-    .mp-video-dock .mp-video-header button {
-        background: none;
-        border: none;
-        color: var(--text-dim);
-        font-size: 1.25rem;
-        line-height: 1;
-        cursor: pointer;
-        padding: 0 .2rem;
-    }
-    .mp-video-dock .mp-video-header button:hover {
-        color: #fff;
-    }
-    .mp-video-screen {
-        width: 100%;
-        height: 180px;
-        background: #000;
-    }
-    .mp-badge-full {
-        font-size: .68rem;
-        font-weight: 700;
-        color: #ff4d4f;
-        background: rgba(255, 77, 79, 0.12);
-        border: 1px solid rgba(255, 77, 79, 0.3);
-        padding: .2rem .55rem;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        gap: .3rem;
-    }
-    .btn-toggle-video {
-        background: rgba(255,255,255,.08);
-        color: var(--text);
-        border: 1px solid var(--line-strong);
-        border-radius: 999px;
-        font-size: .75rem;
-        font-weight: 600;
-        padding: .45rem .85rem;
-        display: inline-flex;
-        align-items: center;
-        gap: .4rem;
-        cursor: pointer;
-        transition: background .15s, border-color .15s;
-    }
-    .btn-toggle-video:hover {
-        background: rgba(255,255,255,.14);
-        border-color: var(--cyan);
-        color: #fff;
-    }
-    .btn-toggle-video.active {
-        background: rgba(39, 196, 232, 0.2);
-        border-color: var(--cyan);
-        color: var(--cyan);
-        font-weight: 700;
-    }
-    .mp-art.is-spinning {
-        animation: spinMpVinyl 4s linear infinite;
-    }
-    @keyframes spinMpVinyl {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
-    @media (max-width: 767.98px) {
-        .mini-player { grid-template-columns: 1fr auto; }
-        .mini-player .mp-center { grid-column: 1 / -1; order: 3; }
-        .mini-player .mp-right { display: none; }
-        body { padding-bottom: 8rem; }
-    }
-
     /* ---------- Pencarian ---------- */
     .film-card-list { display: flex; gap: 1rem; align-items: center; background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; transition: .15s; text-decoration: none; color: inherit; }
     .film-card-list:hover { border-color: rgba(39,196,232,.5); transform: translateX(4px); color: inherit; }
@@ -213,7 +101,7 @@
 {{-- ======================= SEARCH MODE ======================= --}}
 @if ($isSearchMode)
     @php
-        $isFromFilter = request()->filled('from_filter') || request()->anyFilled(['huruf', 'genre', 'tahun', 'rated', 'sort', 'rating', 'urutan_tahun']);
+        $isFromFilter = request()->filled('from_filter') || request()->anyFilled(['huruf', 'studio', 'genre', 'tahun', 'rated', 'sort', 'rating', 'urutan_tahun']);
     @endphp
 
     @if ($isFromFilter)
@@ -221,27 +109,27 @@
         @include('partials.filter-form', ['isInline' => true, 'formId' => 'inpage-filter-form'])
 
         <div class="mb-4">
-            <div class="eyebrow mb-1">Katalog &amp; Filter</div>
-            <h1 class="fw-bold mb-2" style="font-size:2rem;">Hasil Filter Film</h1>
+            <div class="eyebrow mb-1">{{ __('Katalog & Filter') }}</div>
+            <h1 class="fw-bold mb-2" style="font-size:2rem;">{{ __('Hasil Filter Film') }}</h1>
         </div>
     @else
         <div class="mb-4">
-            <div class="eyebrow mb-1">Pencarian</div>
-            <h1 class="fw-bold mb-3" style="font-size:2rem;">Cari film</h1>
+            <div class="eyebrow mb-1">{{ __('Pencarian') }}</div>
+            <h1 class="fw-bold mb-3" style="font-size:2rem;">{{ __('Cari film') }}</h1>
             <form method="GET" action="{{ route('home') }}" id="home-search-form" class="row g-2 mb-3">
                 <div class="col-12 col-md-5">
-                    <input type="text" name="q" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="Judul film, sutradara, aktor..." value="{{ $keyword }}" autocomplete="off">
+                    <input type="text" name="q" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="{{ __('Cari film, sutradara, aktor...') }}" value="{{ $keyword }}" autocomplete="off">
                 </div>
-                <div class="col-4 col-md-2"><input type="text" name="genre" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="Genre" value="{{ $genre }}"></div>
-                <div class="col-4 col-md-2"><input type="number" name="tahun" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="Tahun" value="{{ $tahun }}" min="1900" max="{{ date('Y') }}"></div>
-                <div class="col-4 col-md-2"><input type="text" name="negara" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="Negara" value="{{ $negara }}"></div>
-                <div class="col-12 col-md-1"><button type="submit" class="btn btn-sun w-100 h-100">Cari</button></div>
+                <div class="col-4 col-md-2"><input type="text" name="genre" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="{{ __('Genre') }}" value="{{ $genre }}"></div>
+                <div class="col-4 col-md-2"><input type="number" name="tahun" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="{{ __('Tahun') }}" value="{{ $tahun }}" min="1900" max="{{ date('Y') }}"></div>
+                <div class="col-4 col-md-2"><input type="text" name="negara" class="form-control search-input form-control-lg" style="font-size:.95rem;" placeholder="{{ __('Negara') }}" value="{{ $negara }}"></div>
+                <div class="col-12 col-md-1"><button type="submit" class="btn btn-sun w-100 h-100">{{ __('Cari') }}</button></div>
             </form>
             <div class="d-flex flex-wrap gap-2">
                 @foreach (['Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Science Fiction', 'Family'] as $g)
                     <button type="button" class="filter-badge {{ strtolower($genre) === strtolower($g) ? 'active' : '' }}" onclick="setHomeGenre('{{ $g }}')">{{ $g }}</button>
                 @endforeach
-                <a href="{{ route('home') }}" class="filter-badge" style="color:#ff9a9a; border-color:rgba(255,120,120,.35);">Hapus filter</a>
+                <a href="{{ route('home') }}" class="filter-badge" style="color:#ff9a9a; border-color:rgba(255,120,120,.35);">{{ __('Hapus filter') }}</a>
             </div>
         </div>
     @endif
@@ -250,11 +138,19 @@
         <div class="alert alert-danger">{{ $errors->first('sparql') }}</div>
     @endif
 
+    @if (!empty($didYouMean))
+        <div class="mb-3 px-3 py-2 rounded-3 small d-inline-flex align-items-center gap-2"
+             style="background: rgba(247, 185, 40, .1); border: 1px solid rgba(247, 185, 40, .35); color: var(--gold-soft);">
+            <span>Menampilkan hasil untuk <strong class="text-white">&ldquo;{{ $didYouMean }}&rdquo;</strong> (koreksi otomatis dari <em>&ldquo;{{ $keyword }}&rdquo;</em>)</span>
+        </div>
+    @endif
+
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <span class="result-count">
-            <strong class="text-white">{{ count($films) }}</strong> film ditemukan
-            @if ($keyword) untuk &ldquo;{{ $keyword }}&rdquo; @endif
+            <strong class="text-white">{{ $films instanceof \Illuminate\Pagination\LengthAwarePaginator ? $films->total() : count($films) }}</strong> {{ __('film ditemukan') }}
+            @if ($keyword) {{ __('untuk') }} &ldquo;{{ $keyword }}&rdquo; @endif
             @if (!empty($huruf)) &middot; awalan huruf &ldquo;{{ $huruf }}&rdquo; @endif
+            @if (!empty($studio)) &middot; studio {{ $studio }} @endif
             @if ($genre) &middot; genre {{ $genre }} @endif
             @if ($tahun) &middot; tahun {{ $tahun }} @endif
             @if (!empty($rated)) &middot; usia {{ $rated }} @endif
@@ -278,7 +174,7 @@
         </div>
     </div>
 
-    @if (empty($films))
+    @if (count($films) === 0)
         <div class="text-center py-5">
             <p class="fw-bold mb-1">Film tidak ditemukan</p>
             <p class="text-dim small mb-3">Coba kata kunci lain atau kurangi filter.</p>
@@ -330,6 +226,8 @@
                 </a>
             @endforeach
         </div>
+
+        @include('partials.pagination', ['paginator' => $films])
     @endif
 
 @else
@@ -345,16 +243,7 @@
     $featIndex  = $feat ? collect($nowPlaying)->search(fn ($f) => $f['id'] === $feat['id']) : false;
     $prevFilm   = ($featIndex !== false && $featIndex > 0) ? $nowPlaying[$featIndex - 1] : null;
     $nextFilm   = ($featIndex !== false && $featIndex < count($nowPlaying) - 1) ? $nowPlaying[$featIndex + 1] : null;
-    $featureUrl = fn ($id, $hash = '') => route('home', ['featured' => $id]).$hash;
-    $tracks     = collect($feat['externalData']['soundtrack'] ?? [])->filter(fn ($t) => !empty($t['previewUrl']) || !empty($t['videoId']) || !empty($t['trackName']))->take(8)->values();
-    $trackData  = $tracks->map(fn ($t) => [
-        'title' => $t['trackName'] ?? '',
-        'artist' => $t['artistName'] ?? '',
-        'art' => $t['artworkUrl100'] ?? '',
-        'src' => $t['previewUrl'] ?? '',
-        'ytMusicUrl' => $t['youtubeMusicUrl'] ?? '',
-        'videoId' => $t['videoId'] ?? '',
-    ])->values()->all();
+    $featureUrl = fn ($id, $hash = '') => route('home', array_filter(['featured' => $id, 'category' => ($category ?? 'now_playing') === 'top_rated' ? 'top_rated' : null])).$hash;
 @endphp
 
 {{-- ---------- HERO ---------- --}}
@@ -396,16 +285,29 @@
 
         <div class="col-lg-5">
             <div class="spotlight">
-                <a href="#trailer-section" class="spot-media {{ $featTrailer ? '' : 'is-poster' }}" aria-label="Tonton trailer {{ $feat['nama'] }}">
-                    @if ($featTrailer)
+                @if ($featTrailer)
+                    <div id="hero-spot-media" class="spot-media" role="button" tabindex="0"
+                         data-trailer-key="{{ $featTrailer }}"
+                         data-trailer-title="Trailer {{ $feat['nama'] }}"
+                         onclick="playHeroTrailer(this)"
+                         onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); playHeroTrailer(this); }"
+                         style="cursor: pointer;"
+                         aria-label="Putar trailer {{ $feat['nama'] }}">
                         <img src="{{ pilemYouTubeThumb($featTrailer) }}" alt="" loading="eager">
-                    @elseif ($featPoster)
-                        <img src="{{ $featPoster }}" alt="">
-                    @endif
-                    <span class="spot-tag">Film unggulan</span>
-                    @if ($feat['rating'])<span class="rating-badge spot-rating">&#9733; {{ number_format($feat['rating'], 1) }} / 10</span>@endif
-                    <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                </a>
+                        <span class="spot-tag">Film unggulan</span>
+                        @if ($feat['rating'])<span class="rating-badge spot-rating">&#9733; {{ number_format($feat['rating'], 1) }} / 10</span>@endif
+                        <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                    </div>
+                @else
+                    <a href="#trailer-section" class="spot-media is-poster" aria-label="Tonton trailer {{ $feat['nama'] }}">
+                        @if ($featPoster)
+                            <img src="{{ $featPoster }}" alt="">
+                        @endif
+                        <span class="spot-tag">Film unggulan</span>
+                        @if ($feat['rating'])<span class="rating-badge spot-rating">&#9733; {{ number_format($feat['rating'], 1) }} / 10</span>@endif
+                        <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                    </a>
+                @endif
                 <div class="mt-3">
                     <div class="eyebrow" style="font-size:.66rem;">{{ $featStudio }}</div>
                     <div class="fw-bold mt-1" style="font-size:1.25rem; letter-spacing:-.01em;">{{ $feat['nama'] }}</div>
@@ -433,29 +335,29 @@
                 <h2 class="section-title mb-0">Now Playing</h2>
             </div>
             <p class="text-dim small mb-0">
-                @if (($category ?? 'now_playing') !== 'top_rated')
-                    Film rilis terbaru &amp; sedang tayang (2024–2026) dari Disney, Marvel Studios, dan Pixar.
+                @if (($category ?? 'now_playing') === 'top_rated')
+                    {{ __('Film terbaik sepanjang masa dengan rating tertinggi dari Disney, Marvel Studios, dan Pixar.') }}
+                @else
+                    {{ __('Film rilis terbaru & sedang tayang (2024–2026) dari Disney, Marvel Studios, dan Pixar.') }}
                 @endif
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2 align-items-center">
             {{-- Pilihan Kategori: Now Playing Terbaru vs All-Time Top Rated --}}
             <div class="seg" role="tablist" aria-label="Pilih Kategori Tayang">
-                <a href="{{ route('home', array_merge(request()->query(), ['category' => 'now_playing'])) }}#now-playing"
-                   class="{{ ($category ?? 'now_playing') !== 'top_rated' ? 'active' : '' }}"
-                   style="text-decoration:none; padding: .45rem .85rem; border-radius: 10px; font-size: .8rem; font-weight: 600; display: inline-flex; align-items: center; gap: .3rem;">
-                    Sedang Tayang (2024–2026)
+                <a href="{{ route('home', array_merge(request()->except('featured'), ['category' => 'now_playing'])) }}#now-playing"
+                   class="{{ ($category ?? 'now_playing') !== 'top_rated' ? 'active' : '' }}">
+                    {{ __('Sedang Tayang (2024–2026)') }}
                 </a>
-                <a href="{{ route('home', array_merge(request()->query(), ['category' => 'top_rated'])) }}#now-playing"
-                   class="{{ ($category ?? 'now_playing') === 'top_rated' ? 'active' : '' }}"
-                   style="text-decoration:none; padding: .45rem .85rem; border-radius: 10px; font-size: .8rem; font-weight: 600; display: inline-flex; align-items: center; gap: .3rem;">
-                    Terbaik Sepanjang Masa
+                <a href="{{ route('home', array_merge(request()->except('featured'), ['category' => 'top_rated'])) }}#now-playing"
+                   class="{{ ($category ?? 'now_playing') === 'top_rated' ? 'active' : '' }}">
+                    {{ __('Terbaik Sepanjang Masa') }}
                 </a>
             </div>
 
             {{-- Filter Studio --}}
             <div class="seg" id="studio-tabs" role="tablist" aria-label="Filter studio">
-                <button type="button" class="active" data-studio="all">Semua Studio</button>
+                <button type="button" class="active" data-studio="all">{{ __('Semua Studio') }}</button>
                 <button type="button" data-studio="Marvel Studios">Marvel</button>
                 <button type="button" data-studio="Pixar">Pixar</button>
                 <button type="button" data-studio="Walt Disney Pictures">Disney</button>
@@ -682,59 +584,7 @@
 
 @endsection
 
-{{-- ======================= MINI PLAYER OST ======================= --}}
-@if (!$isSearchMode && !empty($tracks) && $tracks->isNotEmpty())
-@push('player')
-<!-- Docked Video Screen (Bisa Ditampilkan atau Diminimize) -->
-<div id="mp-video-dock" class="mp-video-dock is-hidden" role="region" aria-label="Layar video musik">
-    <div class="mp-video-header">
-        <div class="d-flex align-items-center gap-1 min-w-0">
-            <span class="mp-badge-full">Full Durasi</span>
-            <span id="mp-video-dock-title" class="text-truncate" style="max-width: 170px;">Video Musik</span>
-        </div>
-        <button type="button" id="mp-video-dock-close" aria-label="Sembunyikan Video">&times;</button>
-    </div>
-    <div class="mp-video-screen">
-        <div id="mp-yt-iframe-slot"></div>
-    </div>
-</div>
-
-<div class="mini-player" id="mini-player" role="region" aria-label="Pemutar soundtrack">
-    <div class="d-flex align-items-center gap-3 min-w-0" style="min-width:0;">
-        <img class="mp-art" id="mp-art" alt="" src="{{ $tracks[0]['artworkUrl100'] ?? '' }}">
-        <div style="min-width:0;">
-            <div class="mp-title" id="mp-title">{{ $tracks[0]['trackName'] ?? '' }}</div>
-            <div class="mp-sub" id="mp-sub">{{ $tracks[0]['artistName'] ?? '' }} &middot; {{ $feat['nama'] }}</div>
-        </div>
-    </div>
-    <div class="mp-center">
-        <div class="mp-ctrl">
-            <button type="button" id="mp-prev" aria-label="Lagu sebelumnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-            <button type="button" class="mp-play" id="mp-play" aria-label="Putar atau jeda">
-                <svg id="mp-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <svg id="mp-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-            </button>
-            <button type="button" id="mp-next" aria-label="Lagu berikutnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
-        </div>
-        <div class="mp-bar"><span id="mp-cur">0:00</span><div class="mp-track" id="mp-track"><div class="mp-fill" id="mp-fill"></div></div><span id="mp-dur">Full Durasi</span></div>
-    </div>
-    <div class="mp-right d-flex align-items-center gap-2">
-        <button type="button" class="btn-toggle-video" id="mp-toggle-video" aria-label="Tonton video musik">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h9v6h-9z"/></svg>
-            <span id="mp-toggle-video-text">Tonton Video</span>
-        </button>
-        <a class="btn-ytmusic" id="mp-ytmusic" target="_blank" rel="noopener" href="{{ !empty($tracks[0]['youtubeMusicUrl']) ? $tracks[0]['youtubeMusicUrl'] : 'https://music.youtube.com/search?q=' . urlencode(($tracks[0]['trackName'] ?? '').' '.($tracks[0]['artistName'] ?? '')) }}">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
-            Buka di YouTube Music
-        </a>
-    </div>
-    <audio id="mp-audio" preload="none"></audio>
-</div>
-@endpush
-@endif
-
 @push('scripts')
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function () {
     /* ---------- Filter studio (client-side) ---------- */
@@ -754,191 +604,6 @@
             if (emptyMsg) emptyMsg.classList.toggle('d-none', shown > 0);
         });
     });
-
-    /* ---------- Mini player OST (YouTube Full Durasi) ---------- */
-    const player = document.getElementById('mini-player');
-    if (player) {
-        const tracks = @json($trackData ?? []);
-        const film = @json($feat['nama'] ?? '');
-        const audio = document.getElementById('mp-audio');
-        const $ = id => document.getElementById(id);
-        let idx = 0;
-        let ytPlayer = null;
-        let isYtReady = false;
-        let ytPollTimer = null;
-        let pendingPlay = false;
-
-        const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-
-        function setIcons(playing) {
-            $('mp-ico-play').style.display = playing ? 'none' : '';
-            $('mp-ico-pause').style.display = playing ? '' : 'none';
-            if ($('mp-art')) $('mp-art').classList.toggle('is-spinning', playing);
-        }
-
-        window.onYouTubeIframeAPIReady = function () {
-            if (!tracks.length) return;
-            const firstVid = tracks[0].videoId || '';
-            ytPlayer = new YT.Player('mp-yt-iframe-slot', {
-                height: '180',
-                width: '100%',
-                videoId: firstVid,
-                playerVars: {
-                    autoplay: 0,
-                    controls: 1,
-                    modestbranding: 1,
-                    rel: 0,
-                    playsinline: 1
-                },
-                events: {
-                    'onReady': function () {
-                        isYtReady = true;
-                        if (pendingPlay) {
-                            pendingPlay = false;
-                            ytPlayer.playVideo();
-                        }
-                    },
-                    'onStateChange': function (event) {
-                        if (event.data === YT.PlayerState.PLAYING) {
-                            setIcons(true);
-                            startProgressLoop();
-                        } else if (event.data === YT.PlayerState.PAUSED) {
-                            setIcons(false);
-                            stopProgressLoop();
-                        } else if (event.data === YT.PlayerState.ENDED) {
-                            setIcons(false);
-                            stopProgressLoop();
-                            load(idx + 1, true);
-                        } else if (event.data === YT.PlayerState.BUFFERING) {
-                            $('mp-dur').textContent = 'Memuat...';
-                        }
-                    }
-                }
-            });
-        };
-
-        function startProgressLoop() {
-            stopProgressLoop();
-            ytPollTimer = setInterval(() => {
-                if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
-                const cur = ytPlayer.getCurrentTime() || 0;
-                const dur = ytPlayer.getDuration() || 0;
-                if (dur > 0) {
-                    $('mp-fill').style.width = ((cur / dur) * 100) + '%';
-                    $('mp-cur').textContent = fmt(cur);
-                    $('mp-dur').textContent = fmt(dur);
-                }
-            }, 250);
-        }
-
-        function stopProgressLoop() {
-            if (ytPollTimer) {
-                clearInterval(ytPollTimer);
-                ytPollTimer = null;
-            }
-        }
-
-        function load(i, autoplay) {
-            idx = (i + tracks.length) % tracks.length;
-            const t = tracks[idx];
-            $('mp-title').textContent = t.title;
-            $('mp-sub').textContent = t.artist + ' · ' + film;
-            if (t.art) $('mp-art').src = t.art;
-            $('mp-ytmusic').href = t.ytMusicUrl || ('https://music.youtube.com/search?q=' + encodeURIComponent(t.title + ' ' + t.artist));
-            $('mp-fill').style.width = '0%';
-            $('mp-cur').textContent = '0:00';
-            $('mp-dur').textContent = 'Full Durasi';
-            if ($('mp-video-dock-title')) $('mp-video-dock-title').textContent = t.title;
-
-            if (t.videoId && isYtReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-                if (audio) { audio.pause(); audio.removeAttribute('src'); }
-                if (autoplay) {
-                    ytPlayer.loadVideoById(t.videoId);
-                } else {
-                    ytPlayer.cueVideoById(t.videoId);
-                }
-            } else if (t.videoId && !isYtReady) {
-                if (autoplay) pendingPlay = true;
-            } else if (t.src && audio) {
-                audio.src = t.src;
-                if (autoplay) audio.play().catch(() => {});
-            }
-        }
-
-        $('mp-play').addEventListener('click', function () {
-            const t = tracks[idx];
-            if (t && t.videoId && isYtReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
-                const state = ytPlayer.getPlayerState();
-                if (state === YT.PlayerState.PLAYING) {
-                    ytPlayer.pauseVideo();
-                } else {
-                    ytPlayer.playVideo();
-                }
-            } else if (t && t.videoId && !isYtReady) {
-                pendingPlay = true;
-            } else if (audio && t && t.src) {
-                if (audio.paused) audio.play().catch(() => {});
-                else audio.pause();
-            } else {
-                load(idx, true);
-            }
-        });
-
-        $('mp-prev').addEventListener('click', () => load(idx - 1, true));
-        $('mp-next').addEventListener('click', () => load(idx + 1, true));
-
-        $('mp-track').addEventListener('click', function (e) {
-            const t = tracks[idx];
-            const r = this.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-            if (t && t.videoId && isYtReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
-                const dur = ytPlayer.getDuration();
-                if (dur > 0) {
-                    const target = ratio * dur;
-                    ytPlayer.seekTo(target, true);
-                    $('mp-fill').style.width = (ratio * 100) + '%';
-                    $('mp-cur').textContent = fmt(target);
-                }
-            } else if (audio && audio.duration) {
-                audio.currentTime = ratio * audio.duration;
-            }
-        });
-
-        // Fallback audio events jika fallback itunes audio aktif
-        audio.addEventListener('play', () => setIcons(true));
-        audio.addEventListener('pause', () => setIcons(false));
-        audio.addEventListener('ended', () => load(idx + 1, true));
-        audio.addEventListener('timeupdate', function () {
-            if (audio.duration && (!tracks[idx]?.videoId || !isYtReady)) {
-                $('mp-fill').style.width = (audio.currentTime / audio.duration * 100) + '%';
-                $('mp-cur').textContent = fmt(audio.currentTime);
-                $('mp-dur').textContent = fmt(audio.duration);
-            }
-        });
-
-        // Video dock toggle
-        const dock = $('mp-video-dock');
-        const toggleBtn = $('mp-toggle-video');
-        const closeBtn = $('mp-video-dock-close');
-
-        if (toggleBtn && dock) {
-            toggleBtn.addEventListener('click', function () {
-                dock.classList.toggle('is-hidden');
-                const isVisible = !dock.classList.contains('is-hidden');
-                toggleBtn.classList.toggle('active', isVisible);
-                if ($('mp-toggle-video-text')) $('mp-toggle-video-text').textContent = isVisible ? 'Mode Musik MP3' : 'Tonton Video';
-            });
-        }
-        if (closeBtn && dock) {
-            closeBtn.addEventListener('click', function () {
-                dock.classList.add('is-hidden');
-                toggleBtn.classList.remove('active');
-                if ($('mp-toggle-video-text')) $('mp-toggle-video-text').textContent = 'Tonton Video';
-            });
-        }
-
-        load(0, false);
-    }
 
     /* ---------- Ask Pilmy ---------- */
     const form = document.getElementById('pilmy-form');
@@ -1016,6 +681,22 @@
         btn.addEventListener('click', () => sendMessage(btn.querySelector('span').textContent.trim()));
     });
 })();
+
+/* ---------- Helper pemutar trailer langsung di hero ---------- */
+function playHeroTrailer(el) {
+    if (!el || el.classList.contains('is-playing')) return;
+    const key = el.dataset.trailerKey;
+    if (!key) return;
+    el.classList.add('is-playing');
+    el.style.cursor = 'default';
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(key) + '?autoplay=1&rel=0';
+    iframe.title = el.dataset.trailerTitle || 'Trailer';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    el.innerHTML = '';
+    el.appendChild(iframe);
+}
 
 /* ---------- Helper pencarian ---------- */
 function setHomeGenre(g) {

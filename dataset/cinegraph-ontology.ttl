@@ -1,5 +1,5 @@
-@prefix film:    <http://pilem.org/cinegraph/ontology#> .
 @prefix schema:  <https://schema.org/> .
+@prefix film:    <http://pilem.org/cinegraph/ontology#> .
 @prefix movie:   <http://pilem.org/cinegraph/resource/movie/> .
 @prefix person:  <http://pilem.org/cinegraph/resource/person/> .
 @prefix genre:   <http://pilem.org/cinegraph/resource/genre/> .
@@ -8,21 +8,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-
-# ============================================================
-# CineGraph Ontology
-# Namespace diselaraskan dengan format film.ttl dan
-# fetch_tmdb_to_rdf_cinegraph.py.
-#
-# Pola URI resource:
-#   Film    : movie:{imdbId} atau movie:tmdb-{tmdbId} jika IMDb ID tidak ada
-#   Person  : person:{slug-nama}
-#   Genre   : genre:{slug-genre}
-#   Country : country:{slug-negara}
-#
-# Metadata inti memakai schema.org. Properti khusus CineGraph
-# digunakan untuk identifier dan metadata tambahan dari TMDB.
-# ============================================================
 
 <http://pilem.org/cinegraph/ontology#> a owl:Ontology ;
     rdfs:label "CineGraph Film Ontology"@en ;

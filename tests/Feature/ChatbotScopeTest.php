@@ -20,7 +20,7 @@ class ChatbotScopeTest extends TestCase
         Cache::forget('chatbot_film_catalog_rdf');
 
         Http::fake([
-            'localhost:3030/*' => Http::response([
+            '*:3030/*' => Http::response([
                 'results' => ['bindings' => [
                     [
                         'film' => ['value' => 'http://pilem.org/cinegraph/resource/movie/tt2380307'],
@@ -55,7 +55,9 @@ class ChatbotScopeTest extends TestCase
 
             return str_contains($prompt, '[tt2380307] Coco')
                 && str_contains($prompt, 'Sutradara: Lee Unkrich')
-                && str_contains($prompt, 'HANYA boleh membahas film yang ada di katalog');
+                && str_contains($prompt, 'HANYA boleh membahas film yang ada di katalog')
+                && str_contains($prompt, 'Jika pengguna bertanya dalam Bahasa Indonesia')
+                && str_contains($prompt, 'Jika pengguna bertanya dalam Bahasa Inggris');
         });
     }
 
